@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.venv/
+.venv313/
+*.tsbuildinfo
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.pyc
+*.db
+.env
+.env.*
+!.env.example
+test-results/
+playwright-report/
+artifacts/
+*.log

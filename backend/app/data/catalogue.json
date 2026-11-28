@@ -1,0 +1,248 @@
+{
+  "sources": [
+    {
+      "id": "demo",
+      "name": "MediVerify synthetic demonstration catalogue",
+      "url": "",
+      "retrieved_at": "2026-10-29",
+      "updated_at": null,
+      "synthetic": true,
+      "scope": "Invented products for software demonstration. Not clinical evidence or real Indian brands."
+    },
+    {
+      "id": "ibuprofen-label",
+      "name": "DailyMed: ibuprofen oral tablet label",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2b470e48-c23c-4f5c-916a-d38d8518896b",
+      "retrieved_at": "2026-10-29",
+      "updated_at": "2024-10-21",
+      "synthetic": false,
+      "scope": "Selected US oral tablet label precautions, not comprehensive Indian product coverage. Source content reviewed during development; clinical governance review remains required."
+    }
+  ],
+  "ingredients": [
+    {
+      "name": "paracetamol",
+      "aliases": [
+        "acetaminophen"
+      ]
+    },
+    {
+      "name": "ibuprofen",
+      "aliases": []
+    },
+    {
+      "name": "caffeine",
+      "aliases": []
+    },
+    {
+      "name": "warfarin",
+      "aliases": []
+    }
+  ],
+  "products": [
+    {
+      "id": "demo-para-500-a",
+      "name": "Demo Para A 500",
+      "form": "tablet",
+      "route": "oral",
+      "release": "immediate",
+      "ingredients": [
+        {
+          "name": "paracetamol",
+          "salt": "base",
+          "strength": 500,
+          "unit": "mg"
+        }
+      ]
+    },
+    {
+      "id": "demo-para-500-b",
+      "name": "Demo Para B 500",
+      "form": "tablet",
+      "route": "oral",
+      "release": "immediate",
+      "ingredients": [
+        {
+          "name": "paracetamol",
+          "salt": "base",
+          "strength": 500,
+          "unit": "mg"
+        }
+      ]
+    },
+    {
+      "id": "demo-para-650",
+      "name": "Demo Para 650",
+      "form": "tablet",
+      "route": "oral",
+      "release": "immediate",
+      "ingredients": [
+        {
+          "name": "paracetamol",
+          "salt": "base",
+          "strength": 650,
+          "unit": "mg"
+        }
+      ]
+    },
+    {
+      "id": "demo-para-er",
+      "name": "Demo Para Extended 500",
+      "form": "tablet",
+      "route": "oral",
+      "release": "extended",
+      "ingredients": [
+        {
+          "name": "paracetamol",
+          "salt": "base",
+          "strength": 500,
+          "unit": "mg"
+        }
+      ]
+    },
+    {
+      "id": "demo-combination",
+      "name": "Demo Combination 500 / 65",
+      "form": "tablet",
+      "route": "oral",
+      "release": "immediate",
+      "ingredients": [
+        {
+          "name": "paracetamol",
+          "salt": "base",
+          "strength": 500,
+          "unit": "mg"
+        },
+        {
+          "name": "caffeine",
+          "salt": "base",
+          "strength": 65,
+          "unit": "mg"
+        }
+      ]
+    },
+    {
+      "id": "demo-ibu",
+      "name": "Demo Ibu 400",
+      "form": "tablet",
+      "route": "oral",
+      "release": "immediate",
+      "ingredients": [
+        {
+          "name": "ibuprofen",
+          "salt": "base",
+          "strength": 400,
+          "unit": "mg"
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "ibu-warfarin",
+      "ingredient": "ibuprofen",
+      "category": "potential_interaction",
+      "trigger_type": "medicine",
+      "triggers": [
+        "warfarin"
+      ],
+      "explanation": "Ibuprofen with warfarin may increase gastrointestinal bleeding risk.",
+      "severity": "serious",
+      "next_step": "Ask your prescriber or pharmacist to review this combination before considering a replacement."
+    },
+    {
+      "id": "ibu-allergy",
+      "ingredient": "ibuprofen",
+      "category": "contraindication",
+      "trigger_type": "allergy",
+      "triggers": [
+        "ibuprofen",
+        "aspirin",
+        "nsaid",
+        "nsaids"
+      ],
+      "explanation": "The label contraindicates ibuprofen with ibuprofen hypersensitivity or prior allergic-type reactions to aspirin or NSAIDs.",
+      "severity": "serious",
+      "next_step": "Have a prescriber assess your reported allergy before considering this medicine."
+    },
+    {
+      "id": "ibu-cabg",
+      "ingredient": "ibuprofen",
+      "category": "contraindication",
+      "trigger_type": "condition",
+      "triggers": [
+        "cabg",
+        "coronary artery bypass graft surgery"
+      ],
+      "explanation": "Ibuprofen is contraindicated in the setting of coronary artery bypass graft surgery.",
+      "severity": "serious",
+      "next_step": "Confirm the surgical context and medicine plan with your treating clinician."
+    },
+    {
+      "id": "ibu-kidney",
+      "ingredient": "ibuprofen",
+      "category": "condition_precaution",
+      "trigger_type": "condition",
+      "triggers": [
+        "kidney disease",
+        "renal disease",
+        "chronic kidney disease"
+      ],
+      "explanation": "Kidney impairment increases concern for ibuprofen-related renal effects.",
+      "severity": "review",
+      "next_step": "Ask your clinician to assess kidney function and suitability."
+    },
+    {
+      "id": "ibu-pregnancy",
+      "ingredient": "ibuprofen",
+      "category": "pregnancy_precaution",
+      "trigger_type": "pregnancy",
+      "triggers": [],
+      "explanation": "Pregnancy needs specific review: the label warns about fetal renal effects around 20 weeks and later, and ductus arteriosus closure around 30 weeks and later.",
+      "severity": "serious",
+      "next_step": "Ask your prescriber to review gestational age and suitability; this app does not assess a safe dose."
+    },
+    {
+      "id": "ibu-nursing",
+      "ingredient": "ibuprofen",
+      "category": "breastfeeding_precaution",
+      "trigger_type": "breastfeeding",
+      "triggers": [],
+      "explanation": "The label calls for individual assessment when considering ibuprofen during nursing.",
+      "severity": "review",
+      "next_step": "Discuss breastfeeding and the treatment plan with a clinician."
+    },
+    {
+      "id": "ibu-age",
+      "ingredient": "ibuprofen",
+      "category": "age_precaution",
+      "trigger_type": "age",
+      "triggers": [
+        "65"
+      ],
+      "explanation": "Older patients have greater risk of serious gastrointestinal events with NSAIDs.",
+      "severity": "review",
+      "next_step": "Ask a pharmacist to review gastrointestinal risk; the label advises caution in people aged 65 and older."
+    },
+    {
+      "id": "ibu-common",
+      "ingredient": "ibuprofen",
+      "category": "common_side_effect",
+      "trigger_type": "always",
+      "triggers": [],
+      "explanation": "Reported reactions include nausea and abdominal discomfort. These are possibilities, not a prediction.",
+      "severity": "information",
+      "next_step": "Discuss troublesome symptoms with a healthcare professional."
+    },
+    {
+      "id": "ibu-urgent",
+      "ingredient": "ibuprofen",
+      "category": "serious_warning_signs",
+      "trigger_type": "always",
+      "triggers": [],
+      "explanation": "Breathing difficulty or black stools can signal a serious reaction.",
+      "severity": "urgent_if_present",
+      "next_step": "If these symptoms occur, seek urgent professional care. Do not change a prescription solely on this report."
+    }
+  ]
+}

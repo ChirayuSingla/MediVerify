@@ -1,0 +1,28 @@
+databases:
+  - name: mediverify-db
+    databaseName: mediverify
+    user: mediverify
+    plan: basic-256mb
+services:
+  - type: web
+    name: mediverify-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    plan: starter
+    healthCheckPath: /ready
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: DEMO_MODE
+        value: "true"
+      - key: EXTERNAL_APIS_ENABLED
+        value: "false"
+      - key: APP_NAME
+        value: MediVerify
+      - key: OCR_PROVIDER
+        value: local
+      - key: GOOGLE_VISION_API_KEY
+        sync: false
